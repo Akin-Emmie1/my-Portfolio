@@ -1,0 +1,147 @@
+.about {
+  padding: 80px 5%;
+  background-color: #fafafa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.about-content {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  align-items: center;
+  gap: 60px;
+  margin-top: 20px;
+}
+
+.about-photo {
+  flex: 0 0 350px;
+  border-radius: 160px;
+  overflow: visible;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  /* That slight shadow? Yeah, I added it after seeing another site. Copied. Didn't change the value. */
+}
+
+.about-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.about-photo img:hover {
+  transform: scale(1.03); /* Just a whisper of movement. Not flashy. */
+}
+
+.about-text {
+  flex: 1;
+  max-width: 600px;
+}
+
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 16px;
+  margin-top: 5px;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.about-intro {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.3rem;
+  color: #475569;
+  margin-bottom: 30px;
+  font-style: italic;
+  border-left: 4px solid #3b82f6;
+  padding-left: 18px;
+  /* That blue bar? I stole it from a Dribbble post. But it works. */
+}
+
+.about-text p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #475569;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.about-text p:last-child {
+  margin-bottom: 35px;
+  /* Why 35? Because I felt like it. */
+}
+
+.about-text ul {
+  padding-left: 20px;
+  margin: 15px 0;
+}
+
+.about-text li {
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 10px;
+}
+
+.about-text li::before {
+  content: "•";
+  color: #3b82f6;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+.btn-about {
+  display: inline-block;
+  background-color: #0ea5e9;
+  color: white;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+  /* I used to have a hover effect that made it glow... but I removed it. Too much. */
+}
+
+.btn-about:hover {
+  background-color: #0284c7;
+  transform: translateY(-2px);
+}
+
+/* Mobile Responsiveness — Because I tested this on my phone */
+@media (max-width: 768px) {
+  .about-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-photo {
+    flex: none;
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 30px;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+  }
+
+  .about-intro {
+    font-size: 1.1rem;
+  }
+
+  .about-text p {
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+  }
+}

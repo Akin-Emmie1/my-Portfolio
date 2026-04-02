@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quick Quiz</title>
+  <style>
+    /* ---- plain, forgettable styling ---- */
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    body{background:#116aa6;display:flex;justify-content:center;align-items:center;min-height:100vh;color:#222}
+    .card{background:#8967f1;padding:2rem 2.5rem;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.08);width:100%;max-width:420px;text-align:center}
+    h2{margin-bottom:1.2rem;font-size:1.4rem;font-weight:600}
+    .question{text-align:left;margin-bottom:1rem;font-size:1.05rem}
+    .answers{display:flex;flex-direction:gap:.6rem}
+    .answers button{width:100%;padding:.6rem;margin:.3rem 0;border:1px solid #cfd9e0;border-radius:6px;background:#f7f9fc;font-size:1rem;cursor:pointer;transition:background .15s}
+    .answers button:hover{background:#e6ebf2}
+    .answers button.correct{background:#d3f9d8;border-color:#8ac48a}
+    .answers button.wrong{background:#ffe3e3;border-color:#e9a0a0}
+    #score{margin-top:1.2rem;font-weight:600}
+    #nextBtn{display:none;margin:1.2rem auto 0;padding:.55rem 1.3rem;background:#4263eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:1rem}
+    #nextBtn:hover{background:#3b5bdb}
+    #finalScore{display:none}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Emmie quick Quiz</h2>
+    <div id="quizBox">
+      <div class="question" id="qText"></div>
+      <div class="answers" id="qAnswers"></div>
+      <button id="nextBtn">Next ›</button>
+    </div>
+    <div id="finalScore"></div>
+  </div>
+
+  <script>
+    /* ---- tiny vanilla quiz engine ---- */
+    const pool = [
+      {q:"Which planet is known as the Red Planet?",a:["Mars","Venus","Jupiter","Saturn"],c:0},
+      {q:"What is the largest ocean on Earth?",a:["Atlantic","Indian","Pacific","Arctic"],c:2},
+      {q:"Who wrote 'Romeo and Juliet'?",a:["Charles Dickens","William Shakespeare","Jane Austen","Mark Twain"],c:1},
+      {q:"What is the chemical symbol for gold?",a:["Go","Gd","Au","Ag"],c:2},
+      {q:"Which country is home to the kangaroo?",a:["New Zealand","Australia","South Africa","India"],c:1}
+];
+
+    let order = [...Array(pool.length).keys()].sort(()=>Math.random()-.5); // shuffle
+    let idx = 0, score = 0, locked = false;
+
+    const qText = document.getElementById('qText');
+    const qAnswers = document.getElementById('qAnswers');
+    const nextBtn = document.getElementById('nextBtn');
+    const finalScore = document.getElementById('finalScore');
+    const quizBox = document.getElementById('quizBox');
+
+    function showQuestion(){
+      locked = false;
+      nextBtn.style.display = 'none';
+      const cur = pool[order[idx]];
+      qText.textContent = `Q${idx+1}. ${cur.q}`;
+      qAnswers.innerHTML = '';
+      cur.a.forEach((txt,i)=>{
+        const btn = document.createElement('button');
+        btn.textContent = txt;
+        btn.onclick = () => checkAnswer(btn,i);
+        qAnswers.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(btn, pick){
+      if(locked) return;
+      locked = true;
+      const cur = pool[order[idx]];
+      const correct = cur.c === pick;
+      if(correct){ score++; btn.classList.add('correct'); }
+      else{ btn.classList.add('wrong'); qAnswers.children[cur.c].classList.add('correct'); }
+      [...qAnswers.children].forEach(b=>b.onclick = null);
+      nextBtn.style.display = 'block';
+    }
+
+    nextBtn.onclick = ()=>{
+      idx++;
+      if(idx < pool.length){ showQuestion(); }
+      else{
+        quizBox.style.display = 'none';
+        finalScore.style.display = 'block';
+        finalScore.innerHTML = `<h3>All done!</h3><p>You scored ${score} out of ${pool.length}.</p><button onclick="location.reload()">Try again</button>`;
+      }
+    };
+
+    showQuestion();
+  </script>
+</body>
+</html>

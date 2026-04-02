@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <style>/* LET'S TALK SECTION */
+.lets-talk {
+  padding: 60px 20px;
+  text-align: center;
+  background: #6b6be6;
+  border-radius: 15px;
+  margin: 40px auto;
+  max-width: 800px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.lets-talk h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #020202;
+}
+
+.lets-talk p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  color: #060606;
+}
+
+.social-links {
+  margin-bottom: 25px;
+}
+
+.social-links a {
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+  color: #0c0d0d;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  color: #0056b3;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.contact-form button {
+  background: #0077ff;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #0056b3;
+}</style>
+
+    <!-- ===== LET'S TALK SECTION ===== -->
+<section id="lets-talk" class="lets-talk">
+  <h2>Let's Talk 👋</h2>
+  <p>I case you want to get in touch with me or just say hello, feel free to reach out through any of these platforms:</p>
+
+  <div class="social-links">
+    <a href="mailto:akinwumiemmanuel442@email.com" target="_blank">📧 Email</a>
+    <a href="https://instagram.com/emm_anuelakinwumi" target="_blank">💻 instagram</a>
+    <a href="https://linkedin.com/in/Akinwumi Emmanuel" target="_blank">🔗 LinkedIn</a>
+    <a href="https://twitter.com/AEmmanuel12919" target="_blank">🐦 Twitter</a>
+     <a href="https://facebook.com/Itz prince Oluwatimilehin Akinwumi" target="_blank">🐦 facebook</a>
+     <a href="contact:09065048919">09065048919</a>
+  </div>
+
+  <!-- Optional: Contact Form -->
+   
+  <form class="contact-form" id="contactForm">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <a href="https://akinwumiemmanuel442@email.com"><button type="submit">Send Message</button></a>
+  </form>
+
+  <p id="formMessage"></p>
+</section>
+
+<script>// Simple form handling (fake message send)
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.prevAentDefault(); // prevent page reload
+  document.getElementById("formMessage").innerText = "✅ Thank you! Your message has been sent.";
+  this.reset(); // clear form
+});</script>
+
+
+</body>
+</html>

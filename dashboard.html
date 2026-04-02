@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks • Emmie’s Todo</title>
+
+    <!-- 💖 EMMIE’S STYLE — DASHBOARD EDITION -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #logoutBtn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #logoutBtn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .todo-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        #addTaskForm {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        #newTask {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        #newTask:focus {
+            border-color: #a777e3;
+            outline: none;
+        }
+
+        #addTaskBtn {
+            padding: 12px;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #addTaskBtn:hover {
+            transform: translateY(-2px);
+        }
+
+        #taskList {
+            list-style: none;
+        }
+
+        #taskList li {
+            padding: 14px 16px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .task-text {
+            flex: 1;
+            word-break: break-word;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 10px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #ff5252;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            padding: 2rem 0;
+            font-size: 1rem;
+        }
+    </style>
+
+    <!-- 🔥 FIREBASE SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-analytics-compat.js"></script>
+
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>✨ My Tasks</h1>
+            <button id="logoutBtn">Log Out</button>
+        </header>
+
+        <div class="todo-section">
+            <form id="addTaskForm">
+                <input type="text" id="newTask" placeholder="What needs to be done?" required>
+                <button type="submit" id="addTaskBtn">Add Task</button>
+            </form>
+
+            <ul id="taskList">
+                <li class="empty-state">Loading your tasks... 🌈</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 💻 EMMIE’S LOGIC — FULLY CONNECTED TO FIREBASE -->
+    <script>
+        // ✅ PASTE YOUR SAME FIREBASE CONFIG HERE — REPLACE WITH YOURS
+       const firebaseConfig = {
+  apiKey: "AIzaSyBwjIzDW_-NowPKr826Cz082Rr7WvhObxU",
+  authDomain: "emmie-tech.firebaseapp.com",
+  projectId: "emmie-tech",
+  storageBucket: "emmie-tech.firebasestorage.app",
+  messagingSenderId: "4668894974",
+  appId: "1:4668894974:web:e9ec027756a098c1d87faf",
+  measurementId: "G-4G8KEHYL71"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const analytics = firebase.analytics(); // ← Added this!
+        document.addEventListener('DOMContentLoaded', function() {
+        // Track page view
+analytics.logEvent('page_view', {
+    page_title: document.title,
+    page_location: window.location.href,
+    page_path: window.location.pathname
+});
+
+            const taskList = document.getElementById('taskList');
+            const addTaskForm = document.getElementById('addTaskForm');
+            const newTaskInput = document.getElementById('newTask');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            let currentUser = null;
+
+            // Check Auth State
+            auth.onAuthStateChanged((user) => {
+                if (user) {
+                    currentUser = user;
+                    loadTodos();
+                } else {
+                    alert('⛔ Please log in first.');
+                    window.location.href = 'index.html';
+                }
+            });
+
+            function checkEmptyState() {
+                const emptyState = taskList.querySelector('.empty-state');
+                if (emptyState && taskList.children.length > 1) {
+                    emptyState.remove();
+                } else if (!emptyState && taskList.children.length === 0) {
+                    taskList.innerHTML = '<li class="empty-state">You have no tasks yet. Add one above! 🌱</li>';
+                }
+            }
+
+            // Load Todos
+            function loadTodos() {
+                taskList.innerHTML = '<li class="empty-state">Loading your tasks... 🌈</li>';
+
+                db.collection("todos")
+                    .where("userId", "==", currentUser.uid)
+                    .orderBy("createdAt", "asc")
+                    .onSnapshot((snapshot) => {
+                        taskList.innerHTML = '';
+                        snapshot.forEach((doc) => {
+                            const todo = doc.data();
+                            const li = document.createElement('li');
+                            li.innerHTML = `
+                                <span class="task-text">${todo.text}</span>
+                                <button class="delete-btn" data-id="${doc.id}">Delete</button>
+                            `;
+                            li.querySelector('.delete-btn').addEventListener('click', function() {
+                                db.collection("todos").doc(doc.id).delete();
+                            });
+                            taskList.appendChild(li);
+                        });
+                        checkEmptyState();
+                    });
+            }
+
+            // Add Task
+            addTaskForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const taskText = newTaskInput.value.trim();
+
+                if (taskText && currentUser) {
+                    db.collection("todos").add({
+                        text: taskText,
+                        userId: currentUser.uid,
+                        completed: false,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    newTaskInput.value = '';
+                }
+            });
+
+            // Logout
+            logoutBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to log out?')) {
+                    auth.signOut().then(() => {
+                        alert('👋 Logged out successfully!');
+                        window.location.href = 'index.html';
+                    });
+                }
+            });
+
+            // Enter key support
+            newTaskInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addTaskForm.dispatchEvent(new Event('submit'));
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
